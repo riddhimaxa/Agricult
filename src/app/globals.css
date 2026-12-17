@@ -1,0 +1,106 @@
+@import "tailwindcss";
+
+:root {
+  --primary: #FF714B; /* orange */
+  --primary-dark: #E55A3A; /* darker orange */
+  --primary-light: #FF8A6B; /* lighter orange */
+  --secondary: #C71E64; /* magenta */
+  --secondary-light: #D94A7A; /* lighter magenta */
+  --accent: #4D2D8C; /* purple */
+  --accent-light: #5F3A9E; /* lighter purple */
+  --background: #0A0A0A; /* very dark grey/black */
+  --background-light: #1A1A1A; /* dark grey */
+  --background-card: #1F1F1F; /* slightly lighter dark grey for cards */
+  --text: #FFFFFF; /* white */
+  --text-muted: #CCCCCC; /* light grey */
+  --text-dark: #999999; /* medium grey */
+}
+
+body {
+  background-color: var(--background);
+  color: var(--text);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Desktop-only overflow hidden */
+@media (min-width: 1024px) {
+  body {
+    overflow: hidden;
+    height: 100vh;
+  }
+  
+  html {
+    overflow: hidden;
+    height: 100vh;
+  }
+}
+
+.bg-gradient-to-br {
+  background: linear-gradient(to bottom right, var(--primary), var(--secondary));
+}
+
+.bg-gradient-accent {
+  background: linear-gradient(to bottom right, var(--accent), var(--secondary));
+}
+
+.bg-gradient-dark {
+  background: linear-gradient(to bottom right, var(--background), var(--background-light));
+}
+
+/* Subtle card styling and focus rings */
+.card {
+  background-color: var(--background-card);
+  border: 1px solid var(--background-light);
+  border-radius: 0.75rem;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+}
+
+.btn-primary { 
+  background-color: var(--primary); 
+  color: #fff; 
+  transition: all 0.2s ease;
+}
+.btn-primary:hover { 
+  background-color: var(--primary-dark); 
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(255, 113, 75, 0.3);
+}
+
+.btn-secondary { 
+  background-color: var(--secondary); 
+  color: #fff; 
+  transition: all 0.2s ease;
+}
+.btn-secondary:hover { 
+  background-color: var(--secondary-dark); 
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(199, 30, 100, 0.3);
+}
+
+.btn-accent { 
+  background-color: var(--accent); 
+  color: #fff; 
+  transition: all 0.2s ease;
+}
+.btn-accent:hover { 
+  background-color: var(--accent-dark); 
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(77, 45, 140, 0.3);
+}
+
+.focus-ring:focus { 
+  outline: none; 
+  box-shadow: 0 0 0 3px var(--primary), 0 0 0 6px rgba(255, 113, 75, 0.2); 
+}
+
+/* Animations */
+@keyframes fadeIn { from { opacity: 0 } to { opacity: 1 } }
+@keyframes slideUp { from { transform: translateY(8px); opacity: 0 } to { transform: translateY(0); opacity: 1 } }
+@keyframes floatUp { 0% { transform: translateY(0) } 50% { transform: translateY(-2px) } 100% { transform: translateY(0) } }
+
+.animate-fade-in { animation: fadeIn 600ms ease both; }
+.animate-slide-up { animation: slideUp 500ms ease both; }
+.animate-float { animation: floatUp 3s ease-in-out infinite; }
